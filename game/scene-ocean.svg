@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+  <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f2df"/><stop offset="1" stop-color="#c3dade"/></linearGradient>
+  <linearGradient id="sea3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d8b99"/><stop offset="1" stop-color="#0b3945"/></linearGradient>
+  <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98d5c"/><stop offset="1" stop-color="#7c5a36"/></linearGradient>
+</defs>
+<rect width="1600" height="360" fill="url(#sky3)"/>
+<circle cx="330" cy="140" r="62" fill="#f3d873" opacity="0.85"/>
+<rect x="0" y="340" width="1600" height="560" fill="url(#sea3)"/>
+<g stroke="#e9f2ec" stroke-width="4" fill="none" opacity="0.55">
+  <path d="M0 400 q120 -16 240 0 t240 0 t240 0 t240 0 t240 0 t240 0"/>
+  <path d="M0 500 q150 -22 300 0 t300 0 t300 0 t300 0 t300 0"/>
+  <path d="M0 610 q180 -26 360 0 t360 0 t360 0 t360 0"/>
+</g>
+<g>
+  <path d="M1130 340 l0 -120 l74 120 Z" fill="#fdf6e3"/>
+  <path d="M1120 340 l0 -92 l-58 92 Z" fill="#e6ddc4"/>
+  <path d="M1040 342 h180 l-26 26 h-128 Z" fill="#17494a"/>
+</g>
+<path d="M220 150 q10.0 -12.0 22.0 0 q12.0 -12.0 24.0 0" stroke="#17494a" stroke-width="3.0" fill="none" stroke-linecap="round"/><path d="M300 110 q7.0 -8.399999999999999 15.399999999999999 0 q8.399999999999999 -8.399999999999999 16.799999999999997 0" stroke="#17494a" stroke-width="2.0999999999999996" fill="none" stroke-linecap="round"/><path d="M1240 140 q11.0 -13.200000000000001 24.200000000000003 0 q13.200000000000001 -13.200000000000001 26.400000000000002 0" stroke="#17494a" stroke-width="3.3000000000000003" fill="none" stroke-linecap="round"/><path d="M1330 190 q8.0 -9.600000000000001 17.6 0 q9.600000000000001 -9.600000000000001 19.200000000000003 0" stroke="#17494a" stroke-width="2.4000000000000004" fill="none" stroke-linecap="round"/>
+<path d="M0 720 h1600 v180 h-1600 Z" fill="url(#deck)"/>
+<g stroke="#5f421f" stroke-width="5" opacity="0.65">
+  <path d="M0 762 h1600 M0 806 h1600 M0 850 h1600"/>
+  <path d="M200 720 v180 M520 720 v180 M860 720 v180 M1200 720 v180 M1480 720 v180"/>
+</g>
+<path d="M0 706 h1600 v22 h-1600 Z" fill="#d8b283"/>
+<g>
+  <path d="M1420 900 L1060 430" stroke="#6b4a2a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M1060 430 q-30 60 -18 150" stroke="#f4f0e2" stroke-width="3" fill="none"/>
+  <path d="M1042 580 v56" stroke="#f4f0e2" stroke-width="3"/>
+  <path d="M1030 636 h24 v20 h-24 Z" fill="#9c392c"/>
+  <path d="M1030 656 h24 v14 h-24 Z" fill="#fdf6e3"/>
+  <circle cx="1370" cy="852" r="42" fill="#3c4a4d"/>
+  <circle cx="1370" cy="852" r="24" fill="#6f7d80"/>
+  <circle cx="1370" cy="852" r="8" fill="#2b3538"/>
+</g>
+</svg>

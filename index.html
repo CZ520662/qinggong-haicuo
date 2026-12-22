@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="清宫海错馆：以中、英、德三语阅览聂璜《海错图》的绘画、原文与现代博物学考证。">
+  <meta name="theme-color" content="#173f3e">
+  <title>清宫海错馆 · The Qing Marine Cabinet</title>
+  <link rel="stylesheet" href="styles.css?v=21">
+  <link rel="stylesheet" href="dynamic-fishing.css?v=17">
+  <script defer src="data.js?v=5"></script>
+  <script defer src="dishes.js?v=2"></script>
+  <script defer src="kin.js?v=2"></script>
+  <script defer src="app.js?v=31"></script>
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="cangming/map-satellite.js?v=2"></script>
+  <script defer src="cangming-fly.js?v=3"></script>
+  <script defer src="dynamic-fishing-i18n.js?v=8"></script>
+  <script defer src="dynamic-fishing.js?v=28"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">跳至正文</a>
+  <header class="site-header" id="site-header">
+    <button class="brand" type="button" data-page="intro" aria-label="清宫海错馆首页">
+      <span class="brand-seal" aria-hidden="true">海错</span>
+      <span class="brand-copy">
+        <strong data-i18n="siteTitle">清宫海错馆</strong>
+        <small data-i18n="siteSubtitle">清宫海错图 · 数字博物志</small>
+      </span>
+    </button>
+
+    <button class="catalog-toggle" id="catalog-toggle" type="button" aria-expanded="false" aria-controls="catalog-panel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span data-i18n="catalogButton">目录</span>
+    </button>
+
+    <button class="menu-toggle icon-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-i18n-aria="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+
+    <nav class="main-nav" id="main-nav" aria-label="主导航">
+      <button class="nav-item is-active" type="button" data-page="intro" data-i18n="navIntro">潜入海水·前言</button>
+      <button class="nav-item" type="button" data-page="bony" data-i18n="navBony">硬骨类厅</button>
+      <button class="nav-item" type="button" data-page="soft" data-i18n="navSoft">软骨&amp;软体类厅</button>
+      <button class="nav-item" type="button" data-page="other" data-i18n="navOther">其他海兽厅</button>
+      <button class="nav-item nav-return" type="button" data-page="fish" id="nav-return-fishing" data-i18n="navReturnFishing">返回垂钓</button>
+    </nav>
+
+    <div class="language-switch" role="group" aria-label="语言 / Language / Sprache / 言語 / Langue / Язык">
+      <button type="button" data-lang="zh" class="is-active" aria-pressed="true">中</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="ja" aria-pressed="false">日</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <button class="museum-return" id="museum-return" type="button" data-page="fish" data-i18n-aria="navReturnFishing">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m5-5-5 5 5 5"/></svg>
+      <span data-i18n="navReturnFishing">返回垂钓</span>
+    </button>
+    <section class="page intro-page is-active" data-page-panel="intro" aria-labelledby="intro-heading">
+      <div class="intro-hero">
+        <div class="hero-content">
+          <p class="eyebrow" data-i18n="heroEyebrow">故宫经典 · 数字博物志</p>
+          <h1 id="intro-heading"><span data-i18n="heroTitleTop">清宫</span><em data-i18n="heroTitleBottom">海错馆</em></h1>
+          <p class="hero-motto" data-i18n="heroMotto">一卷海错，半部沧溟。<br>循聂璜之笔，观古今之物。</p>
+          <div class="hero-actions">
+            <button class="primary-button" type="button" data-page="bony">
+              <span data-i18n="enter">潜入海水</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+            </button>
+            <a class="text-link" href="#preface" data-i18n="readPreface">展卷前言</a>
+          </div>
+        </div>
+        <div class="hero-vertical-note" aria-hidden="true">海物惟错</div>
+        <dl class="hero-stats">
+          <div><dt>371</dt><dd data-i18n="statOriginal">原录海错</dd></div>
+          <div><dt id="species-total">94</dt><dd data-i18n="statDigital">编号馆藏</dd></div>
+          <div><dt>6</dt><dd data-i18n="statLanguages">阅览语言</dd></div>
+        </dl>
+        <div class="hero-scroll" aria-hidden="true"><span></span><small>SCROLL</small></div>
+      </div>
+
+      <article class="preface" id="preface">
+        <header class="section-heading preface-heading">
+          <div>
+            <p class="eyebrow" data-i18n="prefaceEyebrow">卷首 · 入海之前</p>
+            <h2 data-i18n="prefaceTitle">海物惟错，万象入海</h2>
+          </div>
+          <p class="preface-index" aria-hidden="true">序</p>
+        </header>
+        <figure class="atlas-figure">
+          <div class="map-frame">
+            <img class="map-base" src="%E4%B8%AD%E5%9B%BD%E5%8F%8A%E5%91%A8%E8%BE%B9%E5%9B%BD%E5%AE%B6%E6%B5%B7%E5%B2%B8%E7%BA%BF%E5%9C%B0%E5%9B%BE.png" alt="中国及周边国家海岸线地图" loading="lazy">
+            <div class="atlas-overlay" id="atlas-overlay"></div>
+          </div>
+          <figcaption class="atlas-caption">
+            <strong data-i18n="atlasTitle">海错分布图</strong>
+            <span data-i18n="atlasHint">红点编号即馆藏序号，点按红点可直接展阅该物种；分布依馆藏所载海域整理。</span>
+          </figcaption>
+        </figure>
+        <blockquote class="preface-quote" data-i18n="quote">“厥贡盐縘，海物惟错。”<cite>——《尚书·禹贡》</cite></blockquote>
+        <div class="preface-copy" id="intro-copy"></div>
+        <div class="preface-finale">
+          <span class="seal-small" aria-hidden="true">聂璜</span>
+          <p data-i18n="prefaceClosing">准备好了吗？那么让我们从此刻潜入海水！</p>
+          <button class="round-link" type="button" data-page="bony" data-i18n-aria="enter">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <footer class="source-footer">
+        <div>
+          <strong data-i18n="sourcesTitle">资料与考证来源</strong>
+          <p data-i18n="sourcesText">《清宫海错图》2014年版 · 故宫博物院 · 维基百科 · 鱼书网站</p>
+        </div>
+        <p data-i18n="imageSources">真实肖像来源：维基百科、Google、鱼书网站</p>
+      </footer>
+    </section>
+
+    <section class="page hall-page" data-page-panel="bony" aria-labelledby="bony-title" hidden>
+      <header class="hall-heading">
+        <div class="hall-number" aria-hidden="true">壹</div>
+        <div class="hall-heading-copy">
+          <p class="eyebrow" data-i18n="bonyEyebrow">第一展厅 · 鳞甲有骨</p>
+          <h2 id="bony-title" data-i18n="navBony">硬骨类厅</h2>
+          <p data-i18n="bonySubtitle">从虎鲉到海鲤，观硬骨游鱼之形，读康熙年间之笔。</p>
+        </div>
+        <div class="hall-count"><strong id="bony-count">53</strong><span data-i18n="items">编号馆藏</span></div>
+      </header>
+      <div class="hall-toolbar">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+          <input type="search" id="bony-search" data-hall-search="bony" data-i18n-placeholder="searchPlaceholder" placeholder="检索古称、今称或拉丁学名" autocomplete="off">
+        </label>
+        <div class="rail-controls">
+          <span data-i18n="swipeHint">左右滑动，点窗入藏</span>
+          <button class="icon-button" type="button" data-scroll="bony" data-direction="-1" data-i18n-aria="previous">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+          </button>
+          <button class="icon-button" type="button" data-scroll="bony" data-direction="1" data-i18n-aria="next">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="specimen-rail" id="bony-rail" tabindex="0" aria-label="硬骨类馆藏"></div>
+      <p class="no-results" id="bony-empty" data-i18n="noResults" hidden>未寻得相应海错，请更换检索词。</p>
+    </section>
+
+    <section class="page hall-page" data-page-panel="soft" aria-labelledby="soft-title" hidden>
+      <header class="hall-heading">
+        <div class="hall-number" aria-hidden="true">贰</div>
+        <div class="hall-heading-copy">
+          <p class="eyebrow" data-i18n="softEyebrow">第二展厅 · 柔形千变</p>
+          <h2 id="soft-title" data-i18n="navSoft">软骨&amp;软体类厅</h2>
+          <p data-i18n="softSubtitle">鲛鲨、鲻鲷与介族并陈，辨认软骨游鱼及软体海族。</p>
+        </div>
+        <div class="hall-count"><strong id="soft-count">22</strong><span data-i18n="items">编号馆藏</span></div>
+      </header>
+      <div class="hall-toolbar">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+          <input type="search" id="soft-search" data-hall-search="soft" data-i18n-placeholder="searchPlaceholder" placeholder="检索古称、今称或拉丁学名" autocomplete="off">
+        </label>
+        <div class="rail-controls">
+          <span data-i18n="swipeHint">左右滑动，点窗入藏</span>
+          <button class="icon-button" type="button" data-scroll="soft" data-direction="-1" data-i18n-aria="previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button class="icon-button" type="button" data-scroll="soft" data-direction="1" data-i18n-aria="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="specimen-rail" id="soft-rail" tabindex="0" aria-label="软骨与软体类馆藏"></div>
+      <p class="no-results" id="soft-empty" data-i18n="noResults" hidden>未寻得相应海错，请更换检索词。</p>
+    </section>
+
+    <section class="page hall-page" data-page-panel="other" aria-labelledby="other-title" hidden>
+      <header class="hall-heading">
+        <div class="hall-number" aria-hidden="true">叁</div>
+        <div class="hall-heading-copy">
+          <p class="eyebrow" data-i18n="otherEyebrow">第三展厅 · 沧海异兽</p>
+          <h2 id="other-title" data-i18n="navOther">其他海兽厅</h2>
+          <p data-i18n="otherSubtitle">海鸟、海兽与水边异类，皆入聂璜浩渺的博物世界。</p>
+        </div>
+        <div class="hall-count"><strong id="other-count">19</strong><span data-i18n="items">编号馆藏</span></div>
+      </header>
+      <div class="hall-toolbar">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+          <input type="search" id="other-search" data-hall-search="other" data-i18n-placeholder="searchPlaceholder" placeholder="检索古称、今称或拉丁学名" autocomplete="off">
+        </label>
+        <div class="rail-controls">
+          <span data-i18n="swipeHint">左右滑动，点窗入藏</span>
+          <button class="icon-button" type="button" data-scroll="other" data-direction="-1" data-i18n-aria="previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button class="icon-button" type="button" data-scroll="other" data-direction="1" data-i18n-aria="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="specimen-rail" id="other-rail" tabindex="0" aria-label="其他海兽馆藏"></div>
+      <p class="no-results" id="other-empty" data-i18n="noResults" hidden>未寻得相应海错，请更换检索词。</p>
+    </section>
+
+    <section class="page game-page" data-page-panel="fish" aria-labelledby="df-title" hidden>
+      <div id="dynamic-game-root"></div>
+    </section>
+
+    <section class="page chat-page" data-page-panel="chat" aria-labelledby="chat-title" hidden>
+      <div class="chat-layout">
+        <aside class="scholar-card">
+          <div class="scholar-portrait"><img src="聂璜.jpg" alt="聂璜画像" width="960" height="1224"></div>
+          <p class="eyebrow" data-i18n="chatEyebrow">第五展厅 · 隔世问学</p>
+          <h2 id="chat-title" data-i18n="navChat">与聂璜对话</h2>
+          <p data-i18n="chatIntro">夫海错之道，在乎格物。请君问鱼名、典故、分类与原文，璜当以馆藏为据，从容作答。</p>
+          <div class="scholar-signature"><span>存庵</span><small>NIE HUANG · 1698</small></div>
+          <label class="web-extension">
+            <input type="checkbox" id="web-extension" checked>
+            <span><strong data-i18n="webExtension">维基百科延伸检索</strong><small data-i18n="webExtensionHint">馆藏未载时，联网查阅公开条目</small></span>
+          </label>
+        </aside>
+        <div class="chat-console">
+          <header class="chat-console-header">
+            <div><span class="online-dot" aria-hidden="true"></span><strong data-i18n="scholarName">聂璜</strong><small data-i18n="scholarStatus">馆内典籍与延伸阅读</small></div>
+            <span class="chat-console-actions">
+              <button class="text-button" id="avatar-pick" type="button" data-i18n="avatarPick">设置我的头像</button>
+              <input id="avatar-input" type="file" accept="image/*" hidden>
+              <button class="text-button" id="clear-chat" type="button" data-i18n="clearChat">清屏重问</button>
+            </span>
+          </header>
+          <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+          <div class="quick-questions" id="quick-questions"></div>
+          <form class="chat-composer" id="chat-form">
+            <label class="sr-only" for="chat-input" data-i18n="inputLabel">向聂璜提问</label>
+            <textarea id="chat-input" rows="1" maxlength="500" required data-i18n-placeholder="chatPlaceholder" placeholder="不妨问：鱼虎因何得名？"></textarea>
+            <button class="send-button" id="send-button" type="submit" data-i18n-aria="send">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 17 8-17 8 3-8-3-8Zm3 8h14"/></svg>
+            </button>
+          </form>
+          <p class="chat-disclaimer" data-i18n="chatDisclaimer">答复以馆藏整理与公开资料为据；原文辨识及现代译释宜与纸本互校。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="species-dialog" id="species-dialog" aria-labelledby="detail-title">
+    <div class="detail-toolbar">
+      <button class="detail-back" id="detail-close" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m5-5-5 5 5 5"/></svg>
+        <span data-i18n="backToHall">返回展厅</span>
+      </button>
+      <span class="detail-toolbar-title" data-i18n="collectionRecord">馆藏档案</span>
+      <div class="language-switch detail-language" role="group" aria-label="语言 / Language / Sprache / 言語 / Langue / Язык">
+        <button type="button" data-lang="zh" class="is-active">中</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="de">DE</button>
+        <button type="button" data-lang="ja">日</button>
+        <button type="button" data-lang="fr">FR</button>
+        <button type="button" data-lang="ru">RU</button>
+      </div>
+    </div>
+    <div class="species-detail" id="species-detail"></div>
+  </dialog>
+
+  <div class="catalog-backdrop" id="catalog-backdrop"></div>
+  <aside class="catalog-panel" id="catalog-panel" aria-labelledby="catalog-title">
+    <header class="catalog-head">
+      <div>
+        <p class="eyebrow" data-i18n="catalogEyebrow">全馆索引</p>
+        <h2 id="catalog-title" data-i18n="catalogTitle">馆藏目录</h2>
+      </div>
+      <button class="icon-button" id="catalog-close" type="button" aria-label="关闭目录">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <p class="catalog-hint" data-i18n="catalogHint">馆藏编号 · 当代学名</p>
+    <ol class="catalog-list" id="catalog-list"></ol>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">请启用 JavaScript，以使用语言切换、展厅检索与对话功能。</p></noscript>
+</body>
+</html>
